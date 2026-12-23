@@ -1,0 +1,6 @@
+CHEF 2.0.2 — SCREENSHOT OCR PATCH
+Upload app.js and sw.js into the root of your existing Chef GitHub repository. Commit both together. Keep all other files.
+Wait for Pages deployment, close and reopen the app, refresh the website.
+Open Import, select a clear English recipe PNG/JPG. The app should show OCR progress, then fill the editable recipe text area. Review and correct quantities and instructions before saving. If adding multiple screenshots, the text is appended.
+The first scan requires internet to load the Tesseract.js engine, worker, WebAssembly core and English model. OCR runs locally in the browser. No AI account is needed. The existing local storage key is unchanged.
+Code checks and existing Node tests passed. Actual OCR on a physical device has not been verified in this environment.
