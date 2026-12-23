@@ -1,0 +1,5 @@
+CHEF 2.0.3 — LIVE COOKING VOICE PATCH (includes OCR)
+Upload app.js and sw.js to the existing repository root and commit. Do not delete the other files. Wait for Pages deployment, then refresh in Safari/Chrome.
+On iPhone, first test the ordinary Safari tab, not the home-screen icon. Allow microphone access if prompted. Speak after "Listening…" appears. Chef now displays a transcript, requests a final recognition result, retries short silence, preserves error messages, and interrupts spoken playback when the user explicitly activates the mic.
+If Safari's speech service is unavailable, tap the large microphone button and use the iPhone keyboard's dictation microphone in the text question field; tap Ask Chef. This is a fallback, not completely hands-free.
+No actual iPhone recognition has been tested; automated tests with mock recognition events passed. This patch does not bypass browser microphone permissions or guarantee continuous listening in standalone mode.
