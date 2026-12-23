@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const E=require('./engine.js');
+for(const [q,n] of [['2 cups flour',240],['1/2 cup honey',170],['one and a half cups sugar',300],['¾ cup water',180],['1½ cups brown sugar',319.5],['a cup of milk',245],['2 1/2 cups flour',300]])assert.equal(E.conversion(q).grams,n,q);
+assert.equal(E.conversion('1 cup unknown ingredient').clarify,true);
+assert.equal(E.scaled(E.parseIngredient('1½ cups all-purpose flour'),2),'3 cups all-purpose flour');
+assert.equal(E.scaled(E.parseIngredient('salt to taste'),2),'salt to taste');
+const parsed=E.parseText('Audit pancakes\nServes 2\nIngredients:\n2 cups flour\n1 cup milk\nSteps:\n1. Mix flour and milk.\n2. Cook in a pan.');
+assert.deepEqual(parsed,{name:'Audit pancakes',servings:2,ingredients:['2 cups flour','1 cup milk'],steps:['Mix flour and milk.','Cook in a pan.']});
+assert.equal(E.remaining({end:5000},3000),2);assert.equal(E.remaining({remaining:45},3000),45);assert.equal(E.remaining({end:5000},6000),0);
+console.log('PASS: 14 conversion, scaling, parsing and timer assertions');
