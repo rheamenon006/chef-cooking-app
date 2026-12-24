@@ -1,0 +1,8 @@
+CHEF — BRANDING UPDATE (2.0.4)
+Based on the latest supplied 2.0.3 voice/OCR patch.
+Upload index.html, styles.css, app.js and sw.js into the existing GitHub repository root.
+Upload icon.svg, icon-192.png, icon-512.png and apple-touch-icon.png into the existing icons/ folder.
+Do not remove recipes.js, engine.js, manifest.webmanifest or other existing files.
+Wait for GitHub Pages deployment and refresh the app. iPhone Safari: Share > Add to Home Screen (Open as Web App if shown). Android Chrome: menu > Add to Home screen / Install app.
+If the existing icon stays old, back up important local recipe information first, then reinstall the shortcut. Removing a web app can remove local data on some platforms.
+Tested: JavaScript syntax, conversion/engine tests, DOM-stub integration across all 21 page rendering functions and branding assets. No physical phone or browser visual test performed.
